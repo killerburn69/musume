@@ -6,6 +6,7 @@ import { Footer } from "@/components/footer";
 import Link from "next/link";
 import { useState } from "react";
 import { useParams } from "next/navigation";
+import ModelViewer from "@/components/ModelViewer";
 
 const exhibitData: Record<
   number,
@@ -26,7 +27,7 @@ const exhibitData: Record<
       "Discover the mysteries of ancient Egypt with rare artifacts and hieroglyphic treasures.",
     longDescription:
       "The ancient Egyptian civilization left behind an incredible legacy of artifacts that reveal their sophisticated understanding of art, architecture, and spirituality. This exhibit showcases some of the most remarkable pieces from the Old Kingdom through the New Kingdom periods.",
-    sketchfabId: "b5d78ecd5e62483192d7ccd193bc063b",
+    sketchfabId: "/models/one_pillar_pagoda_-_vietnam.glb",
     details: [
       "Crafted during the reign of Pharaoh Khufu",
       "Made from limestone and granite",
@@ -35,7 +36,7 @@ const exhibitData: Record<
       "Contains hieroglyphic inscriptions",
       "Over 4,500 years old",
     ],
-    relatedExhibits: [4,5,3],
+    relatedExhibits: [4, 5, 3],
   },
   2: {
     title: "Medieval Armor Collection",
@@ -44,7 +45,7 @@ const exhibitData: Record<
       "Explore the craftsmanship of medieval knights through our extensive armor collection.",
     longDescription:
       "Medieval armor represents one of the most sophisticated achievements in metalworking and engineering. Each piece in this collection tells the story of knights, warfare, and the technological innovations of the Middle Ages.",
-    sketchfabId: "a1b2c3d4e5f6g7h8",
+    sketchfabId: "/models/an_dinh_palace_photogrammetry__lidar.glb",
     details: [
       "Handcrafted by master armorers",
       "Made from high-quality steel",
@@ -53,7 +54,7 @@ const exhibitData: Record<
       "Used in major European battles",
       "Preserved for over 600 years",
     ],
-    relatedExhibits: [3,5],
+    relatedExhibits: [3, 5],
   },
   3: {
     title: "Renaissance Sculptures",
@@ -62,7 +63,7 @@ const exhibitData: Record<
       "Experience the beauty and elegance of Renaissance art and sculptural masterpieces.",
     longDescription:
       "The Renaissance period marked a rebirth of classical artistic principles. This collection features sculptures that exemplify the period's emphasis on human form, emotion, and technical mastery.",
-    sketchfabId: "049280a05c4a49fca4933ffa2584ab25",
+    sketchfabId: "/models/dinh_doc_lap_independence_palace.glb",
     details: [
       "Created by renowned Renaissance masters",
       "Carved from Carrara marble",
@@ -71,7 +72,7 @@ const exhibitData: Record<
       "Housed in major European galleries",
       "Represents the height of artistic achievement",
     ],
-    relatedExhibits: [2,4],
+    relatedExhibits: [2, 4],
   },
   4: {
     title: "Ancient Greek Pottery",
@@ -80,7 +81,7 @@ const exhibitData: Record<
       "Witness the intricate designs and techniques of ancient Greek ceramic artistry.",
     longDescription:
       "Ancient Greek pottery is renowned for its distinctive black-figure and red-figure techniques. These vessels served both practical and ceremonial purposes, and their decorative designs provide insights into Greek mythology and daily life.",
-    sketchfabId: "b0232236c2df44aa8c7e55c1362b18a3",
+    sketchfabId: "/models/airbus_a350.glb",
     details: [
       "Hand-thrown on pottery wheels",
       "Decorated with mythological scenes",
@@ -98,7 +99,7 @@ const exhibitData: Record<
       "Admire the elegance and craftsmanship of Victorian-era jewelry and accessories.",
     longDescription:
       "Victorian jewelry represents an era of opulence and intricate craftsmanship. This collection showcases the finest examples of jewelry design from the reign of Queen Victoria, featuring precious metals and gemstones.",
-    sketchfabId: "335732e069d64197b22cf1093900430e",
+    sketchfabId: "/models/tu_ducs_tomb_-_stele_building_cyark_dataset.glb",
     details: [
       "Crafted from gold and silver",
       "Set with precious gemstones",
@@ -200,61 +201,23 @@ export default function ExhibitPage() {
             className="relative w-full bg-card rounded-lg overflow-hidden border border-border shadow-lg"
             style={{ aspectRatio: "16 / 9" }}
           >
-            <div className="sketchfab-embed-wrapper">
+            {/* <div className="sketchfab-embed-wrapper relative">
               {" "}
               <iframe
-                title="Tu Duc's Tomb - Stele Building (CyArk Dataset)"
+                title={exhibit.title}
                 frameBorder="0"
                 allowFullScreen
                 allow="autoplay; fullscreen; xr-spatial-tracking"
-                xr-spatial-tracking
-                execution-while-out-of-viewport
-                execution-while-not-rendered
-                web-share
-                src={`https://sketchfab.com/models/${exhibit.sketchfabId}/embed`}
-                height={900}
+                xr-spatial-tracking="true"
+                execution-while-out-of-viewport="true"
+                execution-while-not-rendered="true"
+                web-share="true"
+                src={`https://sketchfab.com/models/${exhibit.sketchfabId}/embed?ui_infos=0`}
                 className="w-full h-[800px]"
-              >
-                {/* */}
-              </iframe>
-              <p
-                style={{
-                  fontSize: 13,
-                  fontWeight: "normal",
-                  margin: 5,
-                  color: "#4A4A4A",
-                }}
-              >
-                <a
-                  href={`https://sketchfab.com/3d-models/tu-ducs-tomb-stele-building-cyark-dataset-${exhibit.sketchfabId}?utm_medium=embed&utm_campaign=share-popup&utm_content=${exhibit.sketchfabId}`}
-                  target="_blank"
-                  rel="nofollow"
-                  style={{ fontWeight: "bold", color: "#1CAAD9" }}
-                >
-                  {" "}
-                  Tu Duc's Tomb - Stele Building (CyArk Dataset){" "}
-                </a>{" "}
-                by{" "}
-                <a
-                  href={`https://sketchfab.com/vashar?utm_medium=embed&utm_campaign=share-popup&utm_content=${exhibit.sketchfabId}`}
-                  target="_blank"
-                  rel="nofollow"
-                  style={{ fontWeight: "bold", color: "#1CAAD9" }}
-                >
-                  {" "}
-                  Vasilis Haroupas{" "}
-                </a>{" "}
-                on{" "}
-                <a
-                  href={`https://sketchfab.com?utm_medium=embed&utm_campaign=share-popup&utm_content=${exhibit.sketchfabId}`}
-                  target="_blank"
-                  rel="nofollow"
-                  style={{ fontWeight: "bold", color: "#1CAAD9" }}
-                >
-                  Sketchfab
-                </a>
-              </p>
-            </div>
+              ></iframe>
+              <div className="absolute bottom-0 left-0 w-full h-16 bg-gradient-to-t from-card to-transparent pointer-events-none"></div>
+            </div> */}
+            <ModelViewer file={exhibit.sketchfabId}/>
           </motion.div>
         </div>
       </section>

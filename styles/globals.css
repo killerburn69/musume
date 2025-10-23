@@ -123,3 +123,6 @@
     @apply bg-background text-foreground;
   }
 }
+.sketchfab-embed-wrapper>.titlebar{
+  display: none !important;
+}
